@@ -1,11 +1,19 @@
 <p align="center">
-  <a href="https://moaz06.com"><img src="assets/banner.svg" width="100%" alt="Hi, I'm Mohamed. Backend developer, open to summer 2027 internships."></a>
+  <a href="https://moaz06.com"><img src="assets/neofetch.svg" width="100%" alt="neofetch for Mohamed Azahrioui: Leiden CS, The Hague, backend systems and reliability, open to summer 2027 internships. The M is drawn from my own days of work."></a>
 </p>
 
 Databases shaped by messy real-world data, integrations that can fail halfway through, jobs that must recover without losing work. Building production backends made me curious about what happens underneath them, so I'm moving deeper into systems and performance: memory layout, allocations, CPU caches, tail latency. I like testing assumptions and measuring *why* a system behaves the way it does.
 
 <p align="center">
-  <img src="assets/github.svg" width="100%" alt="My GitHub activity: contributions, streaks and a day-by-day grid, redrawn every night">
+  <img src="assets/htop.svg" width="100%" alt="htop: my GitHub stats, and my projects as running processes sorted by commits. Redrawn every night.">
+</p>
+
+<p align="center">
+  <b>F1</b> <a href="https://moaz06.com">moaz06.com</a> &nbsp;·&nbsp;
+  <b>F2</b> <a href="https://www.linkedin.com/in/mohamed-azahrioui/">LinkedIn</a> &nbsp;·&nbsp;
+  <b>F3</b> <a href="https://moaz06.com/writing">Writing</a> &nbsp;·&nbsp;
+  <b>F4</b> <a href="https://moaz06.com/Mohamed-Azahrioui-CV.pdf">CV</a> &nbsp;·&nbsp;
+  <b>F5</b> <a href="mailto:mohamedazahrioui2006@gmail.com">Email</a>
 </p>
 
 ### Built in the open
@@ -26,7 +34,6 @@ Most of my professional work lives in private client repos. Some of it:
 - **Operations & data platform.** Sole developer of a production platform that replaced a spreadsheet-based order process. 22-table PostgreSQL model, FastAPI/React, external API integrations, Azure. CI checks that every migration can be applied, rolled back and reapplied.
 - **Engineering knowledge platform.** Bilingual search and retrieval with FastAPI, PostgreSQL/pgvector and React, plus a resumable Linux indexing worker for 11 document formats. 475 automated tests.
 - **Medical AI software.** Review and recording workflows: transcript-grounded notes, immutable note versions, recoverable audio uploads, and concurrency fixes for data-loss cases.
-
 
 ### Writing
 
