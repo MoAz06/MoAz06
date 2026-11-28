@@ -21,14 +21,6 @@ const C = {
   faint: "#6c7686",
   red: "#e5484d",
 };
-const TILE = {
-  blue: "#3f74f0",
-  teal: "#14b8a6",
-  amber: "#e08a1e",
-  violet: "#8b6cff",
-  red: "#e5484d",
-  green: "#2fbf65",
-};
 
 // ---------- fonts (embedded: an SVG inside <img> cannot load any) ----------
 
@@ -38,8 +30,6 @@ const FACES = {
   jb400: ["JB", 400, () => font("jetbrains-mono", "jetbrains-mono-latin-400-normal.woff2")],
   jb600: ["JB", 600, () => font("jetbrains-mono", "jetbrains-mono-latin-600-normal.woff2")],
   jb800: ["JB", 800, () => font("jetbrains-mono", "jetbrains-mono-latin-800-normal.woff2")],
-  sans500: ["Grotesk", 500, () => font("space-grotesk", "space-grotesk-latin-500-normal.woff2")],
-  sans700: ["Grotesk", 700, () => font("space-grotesk", "space-grotesk-latin-700-normal.woff2")],
 };
 const fontCss = (keys) =>
   keys
@@ -52,7 +42,6 @@ const fontCss = (keys) =>
 const BASE_CSS = `
 text{white-space:pre}
 .jb{font-family:JB,ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.sans{font-family:Grotesk,"Segoe UI",Helvetica,Arial,sans-serif}
 `;
 
 const esc = (s) =>
@@ -318,24 +307,26 @@ function htop(d, s) {
 
 // ---------- project cards ----------
 
+// Ordered as a story, not by commits (htop already sorts by commits):
+// row 1 is the profile in one line, a live backend and a look underneath it.
 const PROJECTS = [
-  { file: "heyjoost", name: "Hey Joost", repo: "HeyJoost", stack: ["Python", "MCP", "open data"], color: "blue",
-    line: "Gives an AI assistant live Dutch open data: trains, weather, water, traffic, housing. Every answer names its source.",
+  { file: "heyjoost", repo: "HeyJoost", tags: ["python", "mcp", "open data"],
+    desc: "Live Dutch open data for AI assistants: trains, weather, water, traffic, housing. Every answer names its source.",
     big: "21", caption: "tools, nothing to install" },
-  { file: "internradar", name: "internradar", repo: "internradar", stack: ["TypeScript", "open source"], color: "teal",
-    line: "Deadlines, online tests and how long a no counts, for tech internships in Europe, on one page.",
-    big: "238", caption: "companies in 16 countries" },
-  { file: "p99kv", name: "P99KV", repo: "P99KV", stack: ["C++20", "Linux", "perf"], color: "amber",
-    line: "An in-memory key-value store for learning what happens under a backend: allocations, caches, latency.",
-    big: "+59%", caption: "throughput, one copy removed" },
-  { file: "reachgate", name: "ReachGate", repo: "ReachGate", stack: ["Python", "graphs", "security"], color: "violet",
-    line: "Checks if vulnerable code can actually be reached, and says UNKNOWN when the evidence runs out.",
+  { file: "p99kv", repo: "P99KV", tags: ["c++20", "linux", "perf"],
+    desc: "An in-memory key-value store to learn what happens under a backend. One removed copy: +59% throughput, measured.",
+    big: "+59%", caption: "one copy removed" },
+  { file: "internradar", repo: "internradar", tags: ["typescript", "open source"],
+    desc: "Deadlines, online tests and how long a no counts, for tech internships in Europe, on one page.",
+    big: "238", caption: "companies, 16 countries" },
+  { file: "reachgate", repo: "ReachGate", tags: ["python", "graphs", "security"],
+    desc: "Walks from entry points to vulnerable code, and says UNKNOWN when the evidence runs out.",
     big: "3", caption: "verdicts, not 2" },
-  { file: "fetchgate", name: "FetchGate", repo: "FetchGate", stack: ["Python", "MCP", "stdlib"], color: "red",
-    line: "Stops an AI agent from treating a page it never really read as evidence.",
+  { file: "fetchgate", repo: "FetchGate", tags: ["python", "mcp", "stdlib"],
+    desc: "An HTTP 200 is not proof a page was read. FetchGate checks the difference for AI agents.",
     big: "200", strike: true, caption: "is not a read" },
-  { file: "trustgate", name: "TrustGate", repo: "TrustGate", stack: ["Node.js", "GCP", "BigQuery"], color: "green",
-    line: "The agent proposes an action, a fixed policy decides: allow, ask a human, or block.",
+  { file: "trustgate", repo: "TrustGate", tags: ["node.js", "gcp", "bigquery"],
+    desc: "The agent proposes an action; a fixed policy decides: allow, ask a human, or block.",
     big: "0", caption: "LLM calls in the decision" },
 ];
 
@@ -350,41 +341,33 @@ function wrap(text, max) {
   return lines;
 }
 
-const sansW = (s, size) => s.length * size * 0.56;
-
+// A small terminal window per project. Monochrome on purpose: only the prompt is red.
 function card(p) {
-  const W = 430, H = 250;
-  const c1 = TILE[p.color];
-  const desc = wrap(p.line, 48)
-    .map((l, i) => `<text x="26" y="${140 + i * 21}" class="sans" font-weight="500" font-size="14.5" fill="${C.soft}">${esc(l)}</text>`)
+  const W = 430, H = 250, pad = 18;
+  const bg = "#0b0e14", bar = "#121722", border = "#1f2633", dim = "#5c6a82", grey = "#6c7686";
+  const desc = wrap(p.desc, 50)
+    .slice(0, 3)
+    .map((l, i) => line(pad, 142 + i * 20, 12.5, [[l, C.soft]]))
     .join("");
-  let x = 26;
-  const chips = p.stack
-    .map((t) => {
-      const w = t.length * CW(11) + 20;
-      const el = `<rect x="${x}" y="210" width="${w}" height="22" rx="11" fill="${c1}" fill-opacity=".14" stroke="${c1}" stroke-opacity=".5"/>
-<text x="${x + w / 2}" y="225" text-anchor="middle" class="jb" font-size="11" fill="${c1}">${esc(t)}</text>`;
-      x += w + 8;
-      return el;
-    })
-    .join("");
-  const bigSize = p.big.length > 3 ? 38 : 44;
-  const bigW = sansW(p.big, bigSize) * 1.05;
+  const bigSize = 30;
+  const bigW = p.big.length * CW(bigSize);
   const strike = p.strike
-    ? `<line x1="${W - 26 - bigW}" y1="56" x2="${W - 20}" y2="56" stroke="${C.text}" stroke-width="3.5" stroke-linecap="round"/>`
+    ? `<line x1="${W - pad - bigW - 3}" y1="84" x2="${W - pad + 3}" y2="84" stroke="${C.red}" stroke-width="3" stroke-linecap="round"/>`
     : "";
-  const body = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="${C.bg}" stroke="${C.line}"/>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="url(#dots)"/>
-<path d="M15 1H${W - 15}" stroke="${c1}" stroke-width="4" stroke-linecap="round"/>
-<text x="26" y="56" class="sans" font-weight="700" font-size="27" fill="${C.text}">${esc(p.name)}</text>
-<text x="26" y="82" class="jb" font-size="11.5" fill="${C.faint}">~/projects/${esc(p.repo)} →</text>
-<text x="${W - 24}" y="${p.big.length > 3 ? 70 : 72}" text-anchor="end" class="sans" font-weight="700" font-size="${bigSize}" fill="${c1}">${esc(p.big)}</text>
+  const body = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="10" fill="${bg}" stroke="${border}"/>
+<path d="M1 11a10 10 0 0 1 10-10h${W - 22}a10 10 0 0 1 10 10v19H1z" fill="${bar}"/>
+<line x1="1" y1="30" x2="${W - 1}" y2="30" stroke="${border}"/>
+<circle cx="16" cy="15.5" r="4.5" fill="#ff5f56"/><circle cx="30" cy="15.5" r="4.5" fill="#ffbd2e"/><circle cx="44" cy="15.5" r="4.5" fill="#27c93f"/>
+<text x="${W / 2}" y="19.5" text-anchor="middle" class="jb" font-size="11.5" fill="${dim}">~/projects/${esc(p.repo)}</text>
+${line(pad, 58, 12, [["❯ ", C.red, 600], ["cat README.md", dim]])}
+${line(pad, 93, 21, [[p.repo, C.text, 800]])}
+<text x="${W - pad}" y="95" text-anchor="end" class="jb" font-weight="800" font-size="${bigSize}" fill="${C.text}">${esc(p.big)}</text>
 ${strike}
-<text x="${W - 24}" y="96" text-anchor="end" class="jb" font-size="11" fill="${C.soft}">${esc(p.caption)}</text>
-<line x1="26" y1="112" x2="${W - 24}" y2="112" stroke="${C.line}"/>
+<text x="${W - pad}" y="114" text-anchor="end" class="jb" font-size="11" fill="${C.soft}">${esc(p.caption)}</text>
 ${desc}
-${chips}`;
-  return svg(W, H, ["sans500", "sans700", "jb400"], body, `${p.name}: ${p.line}`);
+${line(pad, 232, 11.5, [[p.tags.map((t) => `[${t}]`).join(" "), grey]])}
+<text x="${W - pad}" y="232" text-anchor="end" class="jb" font-size="11.5" fill="${grey}">open ↗</text>`;
+  return svg(W, H, ["jb400", "jb600", "jb800"], body, `${p.repo}: ${p.desc}`);
 }
 
 // ---------- write ----------

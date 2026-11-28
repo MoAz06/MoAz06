@@ -20,8 +20,8 @@ Databases shaped by messy real-world data, integrations that can fail halfway th
 
 <p align="center">
   <a href="https://github.com/MoAz06/HeyJoost"><img src="assets/heyjoost.svg" width="49%" alt="Hey Joost: live Dutch open data for AI assistants, 21 tools"></a>
-  <a href="https://github.com/MoAz06/internradar"><img src="assets/internradar.svg" width="49%" alt="internradar: tech internships in Europe, 238 companies in 16 countries"></a>
   <a href="https://github.com/MoAz06/P99KV"><img src="assets/p99kv.svg" width="49%" alt="P99KV: C++ key-value store, +59% throughput from removing one copy"></a>
+  <a href="https://github.com/MoAz06/internradar"><img src="assets/internradar.svg" width="49%" alt="internradar: tech internships in Europe, 238 companies in 16 countries"></a>
   <a href="https://github.com/MoAz06/ReachGate"><img src="assets/reachgate.svg" width="49%" alt="ReachGate: vulnerability reachability with an honest UNKNOWN verdict"></a>
   <a href="https://github.com/MoAz06/FetchGate"><img src="assets/fetchgate.svg" width="49%" alt="FetchGate: a 200 is not a read"></a>
   <a href="https://github.com/MoAz06/TrustGate"><img src="assets/trustgate.svg" width="49%" alt="TrustGate: a fixed policy decides what an AI agent may do"></a>
