@@ -1,12 +1,12 @@
 ### Mohamed Azahrioui
 
-Backend and systems developer, CS student at Leiden University, based in The Hague.
+Computer Science student at Leiden University (GPA 8.9/10), based in The Hague. C++20, Linux, performance engineering, and production backends.
 
 [moaz06.com](https://moaz06.com) · [LinkedIn](https://www.linkedin.com/in/mohamed-azahrioui/) · [Writing](https://moaz06.com/writing) · [CV](https://moaz06.com/Mohamed-Azahrioui-CV.pdf) · [Email](mailto:mohamedazahrioui2006@gmail.com)
 
-Databases shaped by messy real-world data, integrations that can fail halfway through, jobs that must recover without losing work. Building production backends made me curious about what happens underneath them, so I focus on systems and performance: memory layout, allocations, CPU caches, and tail latency. I like testing assumptions and measuring *why* a system behaves the way it does.
+Databases shaped by messy real-world data, integrations that can fail halfway through, jobs that must recover without losing work. Building production backends made me curious about what happens underneath them, so I focus on systems and performance: memory layout, allocations, CPU caches, SIMD, and tail latency. I like testing assumptions and measuring *why* a system behaves the way it does.
 
-*Open to Summer 2027 backend or systems engineering internships.*
+*EU citizen. Available full-time late June to early September 2027 for backend or systems engineering internships.*
 
 ---
 
@@ -14,10 +14,11 @@ Databases shaped by messy real-world data, integrations that can fail halfway th
 
 | Project | Summary |
 | --- | --- |
-| [**git-dig**](https://github.com/MoAz06/git-dig) | Indexed search for removed and added lines in Git history. Searches Linux in under a second instead of minutes with `git log -S`. |
-| [**P99KV**](https://github.com/MoAz06/P99KV) | C++ key-value store focused on tail latency. Achieved +59% throughput by removing a single copy on the hot path. |
+| [**git-dig**](https://github.com/MoAz06/git-dig) | C++20 Git history search engine with AVX2/NEON SIMD scanning and multithreaded packfile indexing. Matches `git log -S` in 0.02 s on CPython (vs 30 s) and 0.2 s on Linux (vs 7 minutes). |
+| [**P99KV**](https://github.com/MoAz06/P99KV) | C++20 in-memory key-value store performance lab. +59% throughput from removing one allocating copy on GET, plus batched-timestamp latency benchmarking. |
+| [**internradar**](https://github.com/MoAz06/internradar) | Tracks 1,100+ tech internships and graduate roles across 16 European countries, refreshed nightly. |
+| [**FailSafe**](https://github.com/MoAz06/FailSafe) | Safety hook for AI coding agents on PyPI with 315 test cases. |
 | [**HeyJoost**](https://github.com/MoAz06/HeyJoost) | Live Dutch open data for AI assistants across 21 tools. |
-| [**internradar**](https://github.com/MoAz06/internradar) | Tech internships across Europe, tracking 238 companies in 16 countries. |
 | [**ReachGate**](https://github.com/MoAz06/ReachGate) | Vulnerability reachability analysis that returns an explicit `UNKNOWN` verdict when evidence is missing. |
 | [**FetchGate**](https://github.com/MoAz06/FetchGate) | Verifies web retrieval beyond HTTP `200` status codes. |
 | [**TrustGate**](https://github.com/MoAz06/TrustGate) | Fixed-policy execution gate deciding what an AI agent is allowed to run. |
@@ -28,9 +29,10 @@ Databases shaped by messy real-world data, integrations that can fail halfway th
 
 Most of my professional work lives in private client repositories:
 
-- **Operations & data platform.** Sole developer of a production platform that replaced a spreadsheet-based order process. 22-table PostgreSQL model, FastAPI/React, external API integrations, Azure. CI verifies that every migration can be applied, rolled back, and reapplied.
-- **Engineering knowledge platform.** Bilingual search and retrieval with FastAPI, PostgreSQL/pgvector, and React, plus a resumable Linux indexing worker for 11 document formats. 475 automated tests.
-- **Medical AI software.** Review and recording workflows with transcript-grounded notes, immutable note versions, recoverable audio uploads, and concurrency fixes for data-loss cases.
+- **Operations & data platform (CodeHive).** Sole developer of the core of a production data platform for an energy-metering company, from first commit to live: 26 PostgreSQL tables, four system integrations, 75 merged pull requests, and 909 automated tests. Serialised single-use OAuth2 token rotation with row locks.
+- **Medical AI software (CodeHive).** Fixed concurrency and data-loss bugs in a live medical application (atomic conditional update, deadlock removal, multi-tab recording protection) and made a document-correction step 5.5x faster (10.5 s to 1.9 s, identical output) by running independent work concurrently.
+- **Production client backends (Kojac).** Building API endpoints and service logic on existing production codebases behind live client applications alongside senior engineers.
+- **Engineering knowledge platform.** Bilingual search and retrieval with FastAPI, PostgreSQL/pgvector, and React, plus a resumable Linux indexing worker for 11 document formats (475 automated tests).
 
 ---
 
@@ -43,4 +45,4 @@ Most of my professional work lives in private client repositories:
 
 ---
 
-**Stack:** Python · C++ · TypeScript · SQL · FastAPI · PostgreSQL · pgvector · Linux · Docker · Azure · Google Cloud
+**Stack:** C++20 · Python · SQL · TypeScript · Bash · Linux · perf · SIMD (AVX2/NEON) · PostgreSQL · FastAPI · Docker · Azure · GitHub Actions
